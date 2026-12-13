@@ -17,8 +17,8 @@ First, let's create a basic route in our `server.js` file. This initial route wi
 // server.js
 
 // GET /
-app.get("/", async (req, res) => {
-  res.send("hello, friend!");
+app.get("/", (req, res) => {
+  res.send("hello, friend!")
 });
 ```
 
@@ -66,7 +66,7 @@ Change the existing `res.send()` method to `res.render()` the file we just creat
 // server.js
 
 // GET /
-app.get("/", async (req, res) => {
-  res.render("home.ejs");
+app.get("/", (req, res) => {
+  res.render("home.ejs")
 });
 ```
