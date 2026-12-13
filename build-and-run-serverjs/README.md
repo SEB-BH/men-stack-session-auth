@@ -31,6 +31,7 @@ Add the following code to `server.js`:
 
 ```javascript
 // --------------- IMPORTS ------------------- //
+// --------------- IMPORTS ------------------- //
 const dotenv = require("dotenv")
 dotenv.config()
 const express = require("express")
@@ -52,6 +53,8 @@ mongoose.connection.on("connected", () => {
 app.use(express.urlencoded({ extended: false }))
 app.use(methodOverride("_method"))
 app.use(morgan('dev'))
+
+// ---------------- ROUTES ------------------- //
 
 
 // ------------ SERVER LISTENING ------------- //
