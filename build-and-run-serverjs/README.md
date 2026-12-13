@@ -30,34 +30,37 @@ MONGODB_URI=<connection-string-from-mongodb-atlas>
 Add the following code to `server.js`:
 
 ```javascript
-const dotenv = require("dotenv");
-dotenv.config();
-const express = require("express");
-const app = express();
+// --------------- IMPORTS ------------------- //
+const dotenv = require("dotenv")
+dotenv.config()
+const express = require("express")
+const app = express()
 
-const mongoose = require("mongoose");
-const methodOverride = require("method-override");
-const morgan = require("morgan");
+const mongoose = require("mongoose")
+const methodOverride = require("method-override")
+const morgan = require("morgan")
 
-// Set the port from environment variable or default to 3000
-const port = process.env.PORT ? process.env.PORT : "3000";
 
-mongoose.connect(process.env.MONGODB_URI);
+// ---------- MONGODB CONNECTION ------------- //
+mongoose.connect(process.env.MONGODB_URI)
 
 mongoose.connection.on("connected", () => {
-  console.log(`Connected to MongoDB ${mongoose.connection.name}.`);
-});
+    console.log(`Connected to MongoDB ${mongoose.connection.name} 🥭`)
+})
 
-// Middleware to parse URL-encoded data from forms
-app.use(express.urlencoded({ extended: false }));
-// Middleware for using HTTP verbs such as PUT or DELETE
-app.use(methodOverride("_method"));
-// Morgan for logging HTTP requests
-app.use(morgan('dev'));
+// -------------- MIDDLEWARE ----------------- //
+app.use(express.urlencoded({ extended: false }))
+app.use(methodOverride("_method"))
+app.use(morgan('dev'))
+
+
+// ------------ SERVER LISTENING ------------- //
+// Set the port from environment variable or default to 3000
+const port = process.env.PORT ? process.env.PORT : "3000"
 
 app.listen(port, () => {
-  console.log(`The express app is ready on port ${port}!`);
-});
+  console.log(`The express app is ready on port ${port}!`)
+})
 ```
 
 ## process.env.what ?
@@ -67,11 +70,11 @@ You probably noticed a new `port` variable we're defining and using in the `app.
 The syntax commonly used to set this variable is a **ternary** statement, which is essentially a condensed `if...else` statement. You could replace it with the following:
 
 ```javascript
-let port;
+let port
 if (process.env.PORT) {
-  port = process.env.PORT;
+  port = process.env.PORT
 } else {
-  port = 3000;
+  port = 3000
 }
 ```
 
