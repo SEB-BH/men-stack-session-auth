@@ -43,7 +43,7 @@ touch views/home.ejs
 Next, we'll add a basic HTML structure to our `views/home.ejs` file. Inside the `<body>` tag, include some content for display. Also, remember to update the `<title>` tag to reflect the page's purpose.
 
 ```html
-<!-- views/index.ejs -->
+<!-- views/home.ejs -->
 
 <!DOCTYPE html>
 <html lang="en">
