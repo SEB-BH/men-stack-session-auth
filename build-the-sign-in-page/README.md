@@ -27,7 +27,7 @@ Add the following HTML boilerplate and form to `views/auth/sign-in.ejs`:
   </head>
   <body>
     <h1>Sign in</h1>
-    <form action="/auth/sign-in" method="POST">
+    <form action="/auth/signin" method="POST">
       Username:
       <input type="text" name="username" id="username" />
       Password:
@@ -63,7 +63,7 @@ module.exports = {
 In `server.js`:
 
 ```js
-app.get('/auth/sign-in', authCtrl.showSignInForm)
+app.get('/auth/signin', authCtrl.showSignInForm)
 ```
 
 ## Add a navigation link to the sign in page
