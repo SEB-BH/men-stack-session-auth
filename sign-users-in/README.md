@@ -156,7 +156,7 @@ With the addition of our middleware, a `session` object has been attached to all
 ```javascript
 req.session.user = {
   username: userInDatabase.username,
-};
+}
 ```
 
 This code sets the user retrieved from the database as the user in the newly created session. 
@@ -164,7 +164,7 @@ This code sets the user retrieved from the database as the user in the newly cre
 Once that's done, we can simply redirect them back to the landing page for now.
 
 ```javascript
-res.redirect("/");
+res.redirect("/")
 ```
 
 ## Full route handler
@@ -174,9 +174,9 @@ To recap, here's what your full route handler function should look like:
 ```javascript
 router.post("/sign-in", async (req, res) => {
   // First, get the user from the database
-  const userInDatabase = await User.findOne({ username: req.body.username });
+  const userInDatabase = await User.findOne({ username: req.body.username })
   if (!userInDatabase) {
-    return res.send("Login failed. Please try again.");
+    return res.send("Login failed. Please try again.")
   }
 
   // There is a user! Time to test their password with bcrypt
@@ -185,7 +185,7 @@ router.post("/sign-in", async (req, res) => {
     userInDatabase.password
   );
   if (!validPassword) {
-    return res.send("Login failed. Please try again.");
+    return res.send("Login failed. Please try again.")
   }
 
   // There is a user AND they had the correct password. Time to make a session!
@@ -194,9 +194,9 @@ router.post("/sign-in", async (req, res) => {
   req.session.user = {
     username: userInDatabase.username,
     _id: userInDatabase._id
-  };
+  }
 
-  res.redirect("/");
+  res.redirect("/")
 });
 ```
 
@@ -219,8 +219,8 @@ First, we'll change the route in `server.js` to the following:
 app.get("/", (req, res) => {
   res.render("index.ejs", {
     user: req.session.user,
-  });
-});
+  })
+})
 ```
 
 Then, we can add some logic to the `home.ejs` template, like so:
