@@ -32,9 +32,9 @@ First, we need to grab the user from the database, using the username provided i
 Add the following inside the route handler function:
 
 ```javascript
-const userInDatabase = await User.findOne({ username: req.body.username });
+const userInDatabase = await User.findOne({ username: req.body.username })
 if (!userInDatabase) {
-  return res.send("Login failed. Please try again.");
+  return res.send("Login failed. Please try again.")
 }
 ```
 
@@ -48,9 +48,9 @@ Add the following beneath the previous validation:
 const validPassword = bcrypt.compareSync(
   req.body.password,
   userInDatabase.password
-);
+)
 if (!validPassword) {
-  return res.send("Login failed. Please try again.");
+  return res.send("Login failed. Please try again.")
 }
 ```
 
