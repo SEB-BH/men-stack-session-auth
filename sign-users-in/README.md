@@ -99,7 +99,11 @@ Add a `SESSION_SECRET` variable to your `.env` file:
 SESSION_SECRET=secret-string-unique-to-your-app
 ```
 
-This string can be anything you want.
+This string can be anything you want, however here is a command to generate a rather complex, random string:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 ## Managing sessions
 
