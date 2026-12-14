@@ -14,9 +14,15 @@ Once a user submits their request from the sign in page, we need a route set up 
 Add the following in `controllers/auth.js`:
 
 ```javascript
-router.post("/sign-in", async (req, res) => {
-  res.send("Request to sign in received!");
-});
+const signIn = async (req, res) => {
+    res.send('Request to sign in received')
+}
+```
+
+And add a route in `server.js` which matches our sign in form action:
+
+```js
+app.post('/auth/signin', authCtrl.signIn)
 ```
 
 ## Confirming a `User` exists
