@@ -119,19 +119,32 @@ const session = require('express-session');
 Then add the following in `server.js` at the bottom of our middleware stack:
 
 ```javascript
-app.use(methodOverride("_method"));
-app.use(morgan('dev'));
+app.use(methodOverride("_method"))
+app.use(morgan('dev'))
 // new
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: true,
-  })
-);
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    maxAge: 1000 * 60 * 60 * 24 * 7
+  },
+}))
 ```
 
-This code integrates session management into our application using the `express-session` library. It configures the session middleware to securely manage user sessions with a secret key, specifies not to resave sessions that haven't changed, and allows for storing new, uninitialized sessions. 
+This code integrates session management into our application using the `express-session` library. It configures the session middleware to securely manage user sessions with a secret key, specifies not to resave sessions that haven't changed, and does not allow for storing new, uninitialized sessions. 
+
+`maxAge` is measured in milliseconds:
+
+- `1000` — milliseconds in a second
+- `60` — seconds in a minute
+- `60` — minutes in an hour
+- `24` — hours in a day
+- `7` — days in a week
+
+The session cookie will now expire after **7 days** rather than being a browser-session cookie.
+
+Remember that without persistent session storage (like `connect-mongo`), restarting your Express server will still log users out.
 
 
 ## Creating a session for a signed-in user
