@@ -213,14 +213,14 @@ Here's how we'll do this:
 - If `user` has a value (meaning `req.session.user` is set), the visitor is recognized as a signed-in user. We can then personalize their greeting and omit the sign-up and sign-in links, as they're already authenticated.
 
 
-First, we'll change the route in `server.js` to the following:
+First, we'll change the `home` route to the following:
 
 ```javascript
-app.get("/", (req, res) => {
-  res.render("index.ejs", {
-    user: req.session.user,
-  })
-})
+const home = (req, res) => {
+    res.render('home.ejs', {
+        user: req.session.user,
+    })
+}
 ```
 
 Then, we can add some logic to the `home.ejs` template, like so:
